@@ -1,5 +1,6 @@
 import { Link, NavLink, Outlet } from "react-router-dom";
 import ScrollToTop from "../ScrollToTop/ScrollToTop";
+import { socialLinks } from "../../data/socialLinks";
 
 const links = [
   { to: "/", label: "Home", end: true },
@@ -51,6 +52,14 @@ export default function Layout() {
       <footer className="footer">
         {/* Computed at render time so the year never goes stale. */}
         © {new Date().getFullYear()} Rahul Ram
+        <nav aria-label="Social links" className="footer-social">
+          {socialLinks.map(({ label, href }) => (
+            <a key={href} href={href} target="_blank" rel="noreferrer">
+              {label}
+              <span className="visually-hidden"> (opens in a new tab)</span>
+            </a>
+          ))}
+        </nav>
       </footer>
     </div>
   );
