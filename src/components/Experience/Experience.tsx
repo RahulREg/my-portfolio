@@ -65,6 +65,7 @@ export default function Experience() {
                       show only the completion month). */}
                   <p className={styles.meta}>
                     {ed.school} · {formatRange(ed.start, ed.end)}
+                    {ed.grade && ` · ${ed.grade}`}
                   </p>
                 </li>
               ))}

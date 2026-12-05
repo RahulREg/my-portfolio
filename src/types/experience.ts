@@ -24,6 +24,7 @@ export interface Education {
   school: string;
   start: string | null;
   end: string | null;
+  grade?: string;
 }
 
 export interface SkillGroup {
