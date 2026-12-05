@@ -1,6 +1,16 @@
 
 [
   {
+    "id": "my-portfolio",
+    "title": "Personal Portfolio",
+    "summary": "Rebuilt my portfolio as a React and TypeScript single-page app. Content is data-driven from JSON, with a filterable projects page, an accessible contact form, and automatic deploys to GitHub Pages.",
+    "tags": ["React", "TypeScript", "Vite", "CSS"],
+    "repoUrl": "https://github.com/RahulREg/my-portfolio",
+    "liveUrl": "https://rahulreg.github.io/my-portfolio/",
+    "featured": true,
+    "status": "complete"
+  },
+  {
     "id": "fetal-brain-segmentation",
     "title": "Fetal Brain Component Segmentation",
     "summary": "Conducted a comparative study of machine learning models for fetal brain image segmentation as a B.Tech final-year project.",
@@ -22,12 +32,12 @@
   },
   {
     "id": "portfolio",
-    "title": "Personal Portfolio",
-    "summary": "Built a responsive portfolio website using HTML, SCSS, and vanilla JavaScript to showcase my skills and experience.",
+    "title": "Personal Portfolio (v1)",
+    "summary": "My first portfolio site, built with HTML, SCSS, and vanilla JavaScript. Since replaced by the React version, and still online.",
     "tags": ["HTML", "SCSS", "JavaScript"],
     "repoUrl": "https://github.com/RahulREg/portfolio",
     "liveUrl": "https://rahulreg.github.io/portfolio/",
-    "featured": true,
+    "featured": false,
     "status": "complete"
   }
 ]
