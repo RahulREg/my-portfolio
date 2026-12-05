@@ -29,6 +29,10 @@ body {
   line-height: 1.6;
 }
 
+html {
+  scrollbar-gutter: stable;
+}
+
 a { color: var(--accent); }
 
 .shell {
@@ -95,6 +99,8 @@ main:focus { outline: none; }
 
 .header nav a.active,
 .header nav a:hover { color: var(--fg); }
+
+.header nav a { border-bottom: 2px solid transparent; }
 
 .header nav a.active { border-bottom: 2px solid var(--accent); }
 
