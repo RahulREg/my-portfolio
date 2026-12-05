@@ -3,12 +3,29 @@
  * such as "Aug 2026".
  */
 function formatMonth(value: string): string {
-    const [month, year] = value.split("-").map(Number);
-    // The `?? 1` is a defensive default if the string has no month part.
-    return new Date(year, (month ?? 1) - 1).toLocaleDateString("en-US", {
+    const parts = value.split("-");
+    if (parts.length !== 2) return value;
+    const month = parts[0];
+    const year = parts[1];
+    if (year.length !== 4) return value;
+    const monthNumber = Number(month);
+    const yearNumber = Number(year);
+    if (!isDigits(month) || !isDigits(year)) return value;
+    if (monthNumber < 1 || monthNumber > 12) return value;
+    // Anything that isn't a well-formed "MM-YYYY" string is returned as-is,
+    // so bad data stays visible instead of rendering "Invalid Date".
+    return new Date(yearNumber, monthNumber - 1).toLocaleDateString("en-US", {
         month: "short",
         year: "numeric",
     });
+}
+
+function isDigits(s: string): boolean {
+    if (s.length === 0) return false;
+    for (const ch of s) {
+        if (ch < "0" || ch > "9") return false;
+    }
+    return true;
 }
 
 /**

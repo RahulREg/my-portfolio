@@ -8,9 +8,9 @@ import styles from "./Home.module.css";
 
 export default function Home() {
   useDocumentTitle(`${SITE_NAME} | Software Engineer`);
-  const { projects, loading } = useProjects();
+  const { projects, loading, error } = useProjects();
   const featured = projects.filter((p) => p.featured).slice(0, 3);
-  const { data: experience } = useExperience();
+  const { data: experience, loading: experienceLoading, error: experienceError } = useExperience();
   const latest = experience?.work[0];
   const topSkills = experience?.skills.flatMap((g) => g.items).slice(0, 8) ?? [];
 
@@ -40,6 +40,8 @@ export default function Home() {
         </div>
         {loading ? (
           <p>Loading…</p>
+        ) : error ? (
+          <p role="alert">{error}</p>
         ) : (
           <div className={styles.grid}>
             {featured.map((p) => (
@@ -56,23 +58,31 @@ export default function Home() {
             Full experience →
           </ButtonLink>
         </div>
-        {/* Renders nothing until the data has loaded. */}
-        {latest && (
-          <p className={styles.latest}>
-            <strong>
-              {latest.role} · {latest.company}
-            </strong>
-            <br />
-            <span className={styles.muted}>
-              {formatRange(latest.start, latest.end)}
-            </span>
-          </p>
+        {/* Loading, error and loaded states, handled separately from projects. */}
+        {experienceLoading ? (
+          <p>Loading…</p>
+        ) : experienceError ? (
+          <p role="alert">{experienceError}</p>
+        ) : (
+          <>
+            {latest && (
+              <p className={styles.latest}>
+                <strong>
+                  {latest.role} · {latest.company}
+                </strong>
+                <br />
+                <span className={styles.muted}>
+                  {formatRange(latest.start, latest.end)}
+                </span>
+              </p>
+            )}
+            <ul className={styles.skills} aria-label="Top skills">
+              {topSkills.map((s) => (
+                <li key={s}>{s}</li>
+              ))}
+            </ul>
+          </>
         )}
-        <ul className={styles.skills} aria-label="Top skills">
-          {topSkills.map((s) => (
-            <li key={s}>{s}</li>
-          ))}
-        </ul>
       </section>
 
       <section className={`${styles.block} ${styles.cta}`}>
