@@ -5,6 +5,7 @@ export interface Project {
   tags: string[];
   repoUrl?: string;
   liveUrl?: string;
+  reportUrl?: string;
   featured?: boolean;
   status: "complete" | "in-progress";
 }

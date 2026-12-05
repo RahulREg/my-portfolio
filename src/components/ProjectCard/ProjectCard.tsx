@@ -32,6 +32,11 @@ export default function ProjectCard({ project }: { project: Project }) {
             Live demo
           </a>
         )}
+        {project.reportUrl && (
+          <a href={project.reportUrl} target="_blank" rel="noreferrer">
+            Report
+          </a>
+        )}
       </div>
     </article>
   );
