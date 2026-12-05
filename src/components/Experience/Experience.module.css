@@ -1,6 +1,6 @@
-.page { padding: 2rem 0; }
+.page { padding: var(--space-section) 0; }
 
-.page h2 { margin: 2.5rem 0 1rem; }
+.page h2 { margin: var(--space-section) 0 1rem; }
 
 .timeline {
   list-style: none;
@@ -66,5 +66,4 @@
 
 .skillGrid h3 {
   margin: 0 0 0.5rem;
-  font-size: 1rem;
 }

@@ -1,4 +1,4 @@
-.page { padding: 2rem 0; }
+.page { padding: var(--space-section) 0; }
 
 .intro {
   color: var(--muted);

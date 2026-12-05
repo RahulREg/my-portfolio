@@ -6,6 +6,13 @@
   --border: #e5e5e5;
   color-scheme: light dark;
   --error: #dc2626;
+  --font-sans: "Inter Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --text-base: 1rem;
+  --h1: clamp(2.25rem, 1.5rem + 3vw, 3.5rem);
+  --h2: clamp(1.5rem, 1.2rem + 1.2vw, 2rem);
+  --h3: clamp(1.125rem, 1.05rem + 0.4vw, 1.3rem);
+  --space-section: clamp(3rem, 2rem + 4vw, 5rem);
+  --space-block: 1.5rem;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -23,10 +30,13 @@
 
 body {
   margin: 0;
-  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-family: var(--font-sans);
+  font-synthesis: none;
+  -webkit-font-smoothing: antialiased;
   background: var(--bg);
   color: var(--fg);
-  line-height: 1.6;
+  line-height: 1.65;
+  font-size: var(--text-base);
 }
 
 html {
@@ -35,6 +45,37 @@ html {
 }
 
 a { color: var(--accent); }
+
+h1 {
+  font-size: var(--h1);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+h2 {
+  font-size: var(--h2);
+  font-weight: 650;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+h3 {
+  font-size: var(--h3);
+  font-weight: 650;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+p { text-wrap: pretty; }
+
+button,
+input,
+textarea {
+  font: inherit;
+}
 
 .shell {
   min-height: 100vh;
@@ -67,6 +108,7 @@ a { color: var(--accent); }
 .brand {
   font-weight: 700;
   color: var(--fg);
+  letter-spacing: -0.01em;
   text-decoration: none;
 }
 
