@@ -1,4 +1,5 @@
-import { NavLink, Outlet } from "react-router-dom";
+import { Link, NavLink, Outlet } from "react-router-dom";
+import ScrollToTop from "../ScrollToTop/ScrollToTop";
 
 const links = [
   { to: "/", label: "Home", end: true },
@@ -10,8 +11,24 @@ const links = [
 export default function Layout() {
   return (
     <div className="shell">
+      {/* HashRouter owns the URL hash for routing, so a plain href="#main-content"
+          would be interpreted as a route and show NotFound. Prevent default and
+          move focus programmatically instead. */}
+      <a
+        className="skip-link"
+        href="#main-content"
+        onClick={(e) => {
+          e.preventDefault();
+          document.getElementById("main-content")?.focus();
+        }}
+      >
+        Skip to main content
+      </a>
+      <ScrollToTop />
       <header className="header">
-        <span className="brand">Rahul Ram</span>
+        <Link to="/" className="brand">
+          Rahul Ram
+        </Link>
         <nav aria-label="Main">
           {links.map(({ to, label, end }) => (
             <NavLink
@@ -27,7 +44,7 @@ export default function Layout() {
       </header>
 
       {/* The matched child route (Home, Projects, ...) renders here. */}
-      <main className="content">
+      <main id="main-content" tabIndex={-1} className="content">
         <Outlet />
       </main>
 

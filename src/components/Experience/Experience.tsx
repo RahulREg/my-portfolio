@@ -8,9 +8,11 @@
  */
 import { useExperience } from "../../hooks/useExperience";
 import { formatRange } from "../../utils/formatDate";
+import { useDocumentTitle, SITE_NAME } from "../../hooks/useDocumentTitle";
 import styles from "./Experience.module.css";
 
 export default function Experience() {
+  useDocumentTitle(`Experience | ${SITE_NAME}`);
   const { data, loading, error } = useExperience();
 
   return (

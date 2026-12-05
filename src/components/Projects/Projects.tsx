@@ -8,6 +8,7 @@
 import { useState } from "react";
 import ProjectCard from "../ProjectCard/ProjectCard";
 import { useProjects } from "../../hooks/useProjects";
+import { useDocumentTitle, SITE_NAME } from "../../hooks/useDocumentTitle";
 import styles from "./Projects.module.css";
 
 // Sentinel for "no filter". Kept as a constant so the chip label and the
@@ -15,6 +16,7 @@ import styles from "./Projects.module.css";
 const ALL = "All";
 
 export default function Projects() {
+  useDocumentTitle(`Projects | ${SITE_NAME}`);
   const { projects, loading, error } = useProjects();
   const [activeTag, setActiveTag] = useState(ALL);
 

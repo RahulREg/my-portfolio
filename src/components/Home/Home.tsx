@@ -1,11 +1,13 @@
 import ButtonLink from "../ButtonLink/ButtonLink";
 import ProjectCard from "../ProjectCard/ProjectCard";
-import { useProjects } from "../../hooks/useProjects.ts";
+import { useProjects } from "../../hooks/useProjects";
 import { useExperience } from "../../hooks/useExperience";
 import { formatRange } from "../../utils/formatDate";
+import { useDocumentTitle, SITE_NAME } from "../../hooks/useDocumentTitle";
 import styles from "./Home.module.css";
 
 export default function Home() {
+  useDocumentTitle(`${SITE_NAME} | Software Engineer`);
   const { projects, loading } = useProjects();
   const featured = projects.filter((p) => p.featured).slice(0, 3);
   const { data: experience } = useExperience();

@@ -7,7 +7,10 @@
  */
 import { Link } from "react-router-dom";
 
+import { useDocumentTitle, SITE_NAME } from "../../hooks/useDocumentTitle";
+
 export default function NotFound() {
+  useDocumentTitle(`Page not found | ${SITE_NAME}`);
   return (
     <>
       <h1>Page not found</h1>
