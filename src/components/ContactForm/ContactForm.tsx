@@ -13,6 +13,29 @@ type Errors = Partial<Record<Field, string>>;
 
 const empty = { name: "", email: "", message: "" };
 
+
+/**
+ * Quick sanity check, not full RFC validation: the real check is whether the
+ * email provider can deliver to the address.
+ */
+function isValidEmail(value: string): boolean {
+    for (const ch of value) {
+        if (ch.trim() === "") return false; // any whitespace character
+    }
+    const parts = value.split("@");
+    if (parts.length !== 2) return false;
+    const local = parts[0];
+    const domain = parts[1];
+    if (local.length === 0) return false;
+    if (!domain.includes(".")) return false;
+    if (domain.startsWith(".") || domain.endsWith(".")) return false;
+    if (domain.includes("..")) return false;
+    const domainParts = domain.split(".");
+    const tld = domainParts[domainParts.length - 1];
+    if (tld.length < 2) return false;
+    return true;
+}
+
 /**
  * Pure validation: values in, error messages out. Returns an empty object
  * when everything is valid.
@@ -21,6 +44,8 @@ function validate(values: typeof empty): Errors {
     const errors: Errors = {};
     if (!values.name.trim()) errors.name = "Please enter your name.";
     if (!values.email.trim()) errors.email = "Please enter your email.";
+    else if (!isValidEmail(values.email.trim()))
+        errors.email = "Please enter a valid email address.";
     if (values.message.trim().length < 10)
         errors.message = "Please write at least a short message (10+ characters).";
     return errors;
