@@ -14,7 +14,7 @@
   --space-section: clamp(3rem, 2rem + 4vw, 5rem);
   --space-block: 1.5rem;
   --surface: #181818;
-  --shadow: rgba(0, 0, 0, 0.5);
+  --glow: rgba(96, 165, 250, 0.22);
   --trail-core: #1f5bff;
   --trail-bright: #4f9bff;
   --trail-cyan: #8fe3ff;

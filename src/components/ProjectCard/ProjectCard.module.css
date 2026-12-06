@@ -58,7 +58,7 @@
 /* Keyboard users get a highlighted card when a link inside it is focused. */
 .card:focus-within {
   border-color: var(--accent);
-  box-shadow: 0 8px 24px var(--shadow);
+  box-shadow: 0 8px 32px var(--glow);
 }
 
 /* Hover lift only on devices that really hover, so touch screens
@@ -67,7 +67,7 @@
   .card:hover {
     transform: translateY(-3px);
     border-color: var(--accent);
-    box-shadow: 0 8px 24px var(--shadow);
+    box-shadow: 0 8px 32px var(--glow);
   }
 }
 
