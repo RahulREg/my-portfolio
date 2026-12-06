@@ -1,4 +1,9 @@
-.hero { padding: calc(var(--space-section) + 1rem) 0 var(--space-block); }
+.hero {
+  /* Containing block and stacking context for the LightTrails background. */
+  position: relative;
+  isolation: isolate;
+  padding: calc(var(--space-section) + 1rem) 0 var(--space-block);
+}
 
 .lead {
   font-size: 1.2rem;
@@ -13,7 +18,12 @@
   margin-top: var(--space-block);
 }
 
-.block { padding: calc(var(--space-section) / 2) 0; }
+.block {
+  /* Positioned so these sections paint above the LightTrails background,
+     which extends a little below the hero. */
+  position: relative;
+  padding: calc(var(--space-section) / 2) 0;
+}
 
 .blockHead {
   display: flex;

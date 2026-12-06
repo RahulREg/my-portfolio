@@ -1,0 +1,152 @@
+/* Full-bleed layer behind the hero. The hero sets `isolation: isolate`, so
+   z-index -1 puts this behind the hero text but above the page background. */
+.root {
+  position: absolute;
+  top: 0;
+  bottom: -4rem;
+  left: 50%;
+  width: 100vw;
+  margin-left: -50vw;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* On narrow screens the hero text fills the height, so the trails sit in the
+   lower part of the hero, below the buttons, instead of behind the copy. */
+@media (max-width: 640px) {
+  .root {
+    top: auto;
+    height: 15rem;
+    bottom: -6rem;
+  }
+}
+
+.defs {
+  position: absolute;
+}
+
+.stopCore {
+  stop-color: var(--trail-core);
+}
+
+.stopBright {
+  stop-color: var(--trail-bright);
+}
+
+.bundle {
+  position: absolute;
+  inset: 0;
+  will-change: transform;
+  animation: drift var(--drift-dur) ease-in-out infinite alternate;
+  animation-delay: var(--drift-delay);
+}
+
+.back {
+  --drift-dur: 21s;
+  --drift-delay: -6s;
+  --drift-y: 7px;
+  opacity: 0.8;
+}
+
+.front {
+  --drift-dur: 26s;
+  --drift-delay: -14s;
+  --drift-y: -10px;
+}
+
+.layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.glow {
+  filter: blur(9px);
+  opacity: 0.87;
+}
+
+/* Comet dashes. The loop animates stroke-dashoffset by exactly one path
+   length (1000 units), so the end state equals the start state and there is
+   no visible jump. Direction: a decreasing offset moves the dash forward
+   along the path, which runs left to right. */
+.comet {
+  stroke-dashoffset: calc(var(--len) - var(--at));
+  animation: travel var(--dur) linear infinite;
+  animation-delay: var(--delay);
+}
+
+.halo {
+  stroke: var(--trail-core);
+}
+
+.tail {
+  stroke: var(--trail-bright);
+}
+
+.head {
+  stroke: var(--trail-cyan);
+}
+
+@keyframes travel {
+  from {
+    stroke-dashoffset: var(--len);
+  }
+  to {
+    stroke-dashoffset: calc(var(--len) - 1000px);
+  }
+}
+
+@keyframes drift {
+  from {
+    transform: translate3d(0, calc(var(--drift-y) * -1), 0) scaleY(0.985);
+  }
+  to {
+    transform: translate3d(0, var(--drift-y), 0) scaleY(1.02);
+  }
+}
+
+.fade {
+  position: absolute;
+  inset: 0;
+  background:
+    /* Left and right edges: dimmed, not fully hidden, so trails still
+       visibly run off-screen. */
+    linear-gradient(
+      to right,
+      color-mix(in srgb, var(--bg) 60%, transparent) 0%,
+      transparent 16%,
+      transparent 90%,
+      color-mix(in srgb, var(--bg) 40%, transparent) 100%
+    ),
+    /* Top and bottom: blend into the page. */
+    linear-gradient(
+      to bottom,
+      var(--bg) 0%,
+      transparent 18%,
+      transparent 66%,
+      var(--bg) 100%
+    ),
+    /* Soft dark zone behind the headline. */
+    radial-gradient(
+      62% 56% at 30% 40%,
+      color-mix(in srgb, var(--bg) 82%, transparent),
+      transparent 74%
+    );
+}
+
+/* Paused while the hero is off-screen (set from the component). */
+.root[data-paused="true"],
+.root[data-paused="true"] * {
+  animation-play-state: paused;
+}
+
+/* Static fallback: no movement, comets rest at their starting position. */
+@media (prefers-reduced-motion: reduce) {
+  .bundle,
+  .comet {
+    animation: none;
+  }
+}

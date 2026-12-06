@@ -1,5 +1,6 @@
 import ButtonLink from "../ButtonLink/ButtonLink";
 import ProjectCard from "../ProjectCard/ProjectCard";
+import LightTrails from "../LightTrails/LightTrails";
 import { useProjects } from "../../hooks/useProjects";
 import { useExperience } from "../../hooks/useExperience";
 import { formatRange } from "../../utils/formatDate";
@@ -17,6 +18,7 @@ export default function Home() {
   return (
     <>
       <section className={styles.hero}>
+        <LightTrails />
         <h1>Hi, I'm Rahul Ram</h1>
         <p className={styles.lead}>
           Software Engineer passionate about building reliable software and

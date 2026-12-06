@@ -15,6 +15,9 @@
   --space-block: 1.5rem;
   --surface: #fafafa;
   --shadow: rgba(0, 0, 0, 0.08);
+  --trail-core: #1f5bff;
+  --trail-bright: #4f9bff;
+  --trail-cyan: #8fe3ff;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -91,6 +94,10 @@ textarea {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+  /* The hero's full-bleed background is 100vw wide, which includes the
+     scrollbar gutter. Clip (unlike hidden) does not create a scroll
+     container, so the sticky header keeps working. */
+  overflow-x: clip;
 }
 
 .header,
